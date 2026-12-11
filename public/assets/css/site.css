@@ -1,0 +1,315 @@
+/* =========================================================
+   Team portfolio — Ignacio, Dizon & Selda
+   One stylesheet, no framework. Replaces the iPortfolio
+   template (assets/css/main.css is no longer loaded).
+   ========================================================= */
+
+:root {
+  /* Color */
+  --paper: #f6f7f5;      /* page background, cool off-white */
+  --surface: #ffffff;    /* process boxes */
+  --ink: #18202a;        /* text */
+  --muted: #5b6472;      /* secondary text */
+  --rule: #d9ddd8;       /* dividers */
+  --sea: #1e6b73;        /* accent: links, data flows */
+  --sea-wash: #e2edeb;   /* process box id strip */
+
+  /* Type */
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+
+  /* Layout */
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+
+h1, h2, h3 { line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+
+a { color: var(--sea); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; border-radius: 3px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+.skip {
+  position: absolute; left: 1rem; top: -3rem;
+  background: var(--ink); color: var(--paper); padding: 0.5rem 0.75rem; z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  background: rgb(246 247 245 / 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 3.75rem;
+}
+.brand { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.topnav ul { display: flex; gap: 1.75rem; list-style: none; padding: 0; }
+.topnav a { color: var(--muted); text-decoration: none; font-size: var(--step--1); font-weight: 500; }
+.topnav a:hover { color: var(--ink); }
+
+@media (max-width: 640px) {
+  .topbar .wrap { flex-wrap: wrap; padding-top: 0.6rem; padding-bottom: 0.6rem; row-gap: 0.25rem; }
+  .topnav { width: 100%; overflow-x: auto; }
+  .topnav ul { gap: 1.25rem; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3.5rem, 8vw, 6rem); }
+.hero h1 { font-size: var(--step-4); max-width: 15ch; letter-spacing: -0.035em; line-height: 1.02; }
+.hero .lede { margin-top: 1.25rem; max-width: 46ch; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+
+/* Data flow diagram (Gane–Sarson notation): the team's process. */
+.flow {
+  --gap: 7.5rem;
+  list-style: none; padding: 0;
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.proc {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+.proc-id {
+  padding: 0.35rem 0.9rem;
+  background: var(--sea-wash);
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
+  font-size: var(--step--1); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.proc-body { padding: 0.9rem 0.9rem 1rem; flex: 1; }
+.proc-body h2 { font-size: var(--step-1); letter-spacing: -0.015em; }
+.proc-body p { margin-top: 0.4rem; font-size: var(--step--1); color: var(--muted); line-height: 1.5; }
+.proc-who {
+  padding: 0.45rem 0.9rem;
+  border-top: 1.5px solid var(--ink);
+  font-size: var(--step--1); font-weight: 500;
+}
+.proc-who a { color: var(--ink); }
+
+/* A labelled data flow leaving a process (to the right on desktop). */
+.df {
+  position: absolute;
+  left: 100%; top: 2.6rem;
+  width: var(--gap);
+  padding: 0 0.6rem;
+  font-size: 0.8125rem; color: var(--sea); font-weight: 500;
+  text-align: center; line-height: 1.3;
+}
+.df::after {
+  content: "";
+  display: block; margin-top: 0.35rem;
+  height: 1.5px; background: var(--sea);
+  transform-origin: left center;
+}
+.df::before { /* arrowhead */
+  content: "";
+  position: absolute; right: 0.6rem; bottom: -4px;
+  border: 5px solid transparent; border-left: 7px solid var(--sea); border-right: 0;
+}
+/* The return flow from testing back to development. */
+.df-back { top: auto; bottom: 2.4rem; left: auto; right: 100%; display: flex; flex-direction: column-reverse; }
+.df-back::after { margin: 0 0 0.35rem; transform-origin: right center; }
+.df-back::before { right: auto; left: 0.6rem; top: -4px; bottom: auto; border-left: 0; border-right: 7px solid var(--sea); }
+
+/* One orchestrated moment: the flows draw in, in order. */
+@media (prefers-reduced-motion: no-preference) {
+  .df::after { animation: draw 0.5s cubic-bezier(.4,0,.2,1) both; }
+  .df::before, .df span { animation: fade 0.3s ease-out both; }
+  .proc:nth-child(1) .df::after { animation-delay: 0.35s; }
+  .proc:nth-child(1) .df::before, .proc:nth-child(1) .df span { animation-delay: 0.75s; }
+  .proc:nth-child(2) .df::after { animation-delay: 0.9s; }
+  .proc:nth-child(2) .df::before, .proc:nth-child(2) .df span { animation-delay: 1.3s; }
+  .proc:nth-child(3) .df::after { animation-delay: 1.45s; }
+  .proc:nth-child(3) .df::before, .proc:nth-child(3) .df span { animation-delay: 1.85s; }
+  .proc:nth-child(4) .df::after { animation-delay: 2s; }
+  .proc:nth-child(4) .df::before, .proc:nth-child(4) .df span { animation-delay: 2.4s; }
+}
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Tablet: 2 x 2 grid, flows between rows hidden except within a row */
+@media (max-width: 1060px) {
+  .flow { --gap: 6.5rem; }
+}
+@media (max-width: 900px) {
+  .flow { grid-template-columns: 1fr; row-gap: 5.5rem; max-width: 26rem; }
+  .df {
+    left: 0; right: auto; top: 100%; bottom: auto;
+    width: 50%; height: 5.5rem;
+    display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+    gap: 0.6rem; padding: 0 0 0 1.5rem; text-align: left;
+  }
+  .df::after {
+    order: -1; margin: 0; width: 1.5px; height: 100%;
+    transform-origin: center top;
+  }
+  .df::before {
+    right: auto; left: calc(1.5rem - 4.25px); bottom: 0;
+    border: 5px solid transparent; border-top: 7px solid var(--sea); border-bottom: 0;
+  }
+  .df-back {
+    left: auto; right: 0; top: auto; bottom: 100%;
+    justify-content: flex-end; padding: 0 1.5rem 0 0; flex-direction: row;
+  }
+  .df-back::after { order: 1; margin: 0; transform-origin: center bottom; }
+  .df-back::before {
+    left: auto; right: calc(1.5rem - 4.25px); top: 0; bottom: auto;
+    border: 5px solid transparent; border-bottom: 7px solid var(--sea); border-top: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes drawY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .df::after { animation-name: drawY; }
+  }
+}
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--rule); }
+
+.split { display: grid; gap: 2rem 4rem; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 15rem minmax(0, 1fr); }
+}
+.split-head h2 { font-size: var(--step-3); }
+.split-head p { margin-top: 0.75rem; color: var(--muted); max-width: 40ch; }
+
+/* ---------- Team ---------- */
+.people { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); list-style: none; padding: 0; }
+.person img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%;
+  border-radius: 6px; background: var(--rule);
+}
+.person h3 { margin-top: 1rem; font-size: var(--step-1); }
+.person .role { color: var(--sea); font-weight: 500; font-size: var(--step--1); margin-top: 0.15rem; }
+.person p.sum { margin-top: 0.6rem; color: var(--muted); font-size: var(--step--1); line-height: 1.55; }
+.person a.more { display: inline-block; margin-top: 0.75rem; font-size: var(--step--1); font-weight: 500; }
+/* Phones: photo beside the text so three portraits don't fill three screens */
+@media (max-width: 600px) {
+  .person { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1.1rem; align-items: start; }
+  .person img { grid-row: span 4; }
+  .person h3 { margin-top: 0; }
+}
+.person img, .profile-aside img { box-shadow: 0 0 0 1px var(--rule); }
+
+/* ---------- Profiles ---------- */
+.profile { display: grid; gap: 2.5rem 4rem; }
+@media (min-width: 900px) {
+  .profile { grid-template-columns: 19rem minmax(0, 1fr); }
+  .profile-aside { position: sticky; top: 5.5rem; align-self: start; }
+}
+.profile-aside img {
+  width: 7rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%;
+  border-radius: 50%; margin-bottom: 1.25rem;
+}
+.profile-aside h2 { font-size: var(--step-3); }
+.profile-aside .role { margin-top: 0.3rem; color: var(--sea); font-weight: 500; }
+.profile-aside .sum { margin-top: 1rem; color: var(--muted); font-size: var(--step--1); line-height: 1.6; }
+
+.facts { margin-top: 1.5rem; font-size: var(--step--1); display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; }
+.facts dt { color: var(--muted); }
+.facts dd { overflow-wrap: anywhere; }
+
+.block + .block { margin-top: 2.75rem; }
+.block > h3 {
+  font-size: var(--step-0); font-weight: 600; letter-spacing: -0.01em;
+  padding-bottom: 0.6rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--rule);
+}
+
+/* Skills: term on the left, values on the right */
+.skills { display: grid; gap: 0.7rem 2rem; }
+@media (min-width: 640px) { .skills { grid-template-columns: 13rem 1fr; } }
+.skills dt { font-weight: 500; }
+.skills dd { color: var(--muted); }
+@media (max-width: 639px) { .skills dd { margin-bottom: 0.5rem; } }
+
+/* Entries: experience, education, projects */
+.entry + .entry { margin-top: 1.5rem; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.entry h4 { font-size: var(--step-0); font-weight: 600; }
+.entry time, .entry .when { color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry .where { color: var(--muted); font-size: var(--step--1); margin-top: 0.1rem; }
+.entry ul, .plain { margin-top: 0.5rem; padding-left: 1.1rem; color: var(--ink); }
+.entry li, .plain li { margin-top: 0.25rem; max-width: 68ch; }
+.entry li::marker, .plain li::marker { color: var(--muted); }
+.prose { max-width: 66ch; }
+
+.inline-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.inline-list li {
+  padding: 0.2rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px;
+  font-size: var(--step--1); background: var(--surface);
+}
+
+/* ---------- Projects ---------- */
+.projects { list-style: none; padding: 0; }
+.project { display: grid; gap: 1.25rem 2rem; }
+.project + .project { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
+@media (min-width: 720px) { .project { grid-template-columns: 16rem minmax(0, 1fr); } }
+.project img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: var(--rule); }
+.project h3 { font-size: var(--step-2); }
+.project p { margin-top: 0.6rem; color: var(--muted); max-width: 62ch; }
+.roles { margin-top: 1.1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem 1.5rem; font-size: var(--step--1); }
+.roles dt { color: var(--muted); }
+.roles dd { font-weight: 500; }
+
+/* ---------- Certification ---------- */
+.cert h3 { font-size: var(--step-2); }
+.cert p { margin-top: 0.6rem; max-width: 62ch; }
+.cert .who { color: var(--muted); font-size: var(--step--1); }
+
+/* ---------- Contact ---------- */
+.contacts { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
+.contacts th, .contacts td { text-align: left; padding: 1rem 1.5rem 1rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.contacts thead th { font-size: var(--step--1); font-weight: 500; color: var(--muted); padding-top: 0; }
+.contacts tbody th { font-weight: 600; }
+.contacts td.tel { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.contacts .role { display: block; font-weight: 400; color: var(--muted); font-size: var(--step--1); }
+@media (max-width: 720px) {
+  .contacts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .contacts tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .contacts th, .contacts td { display: block; border: 0; padding: 0.1rem 0; }
+}
+.source { margin-top: 2.5rem; color: var(--muted); font-size: var(--step--1); }
+
+/* ---------- Footer ---------- */
+.footer { border-top: 1px solid var(--rule); padding: 2rem 0 2.5rem; color: var(--muted); font-size: var(--step--1); }
+.footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.footer a { color: var(--muted); }
