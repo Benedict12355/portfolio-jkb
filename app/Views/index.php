@@ -1,18 +1,20 @@
 <?php
-$pageTitle       = 'Team Portfolio';
+// Page-specific variables
+$pageTitle       = 'Team Portfolio - Ignacio | Dizon | Selda';
+$pageDescription = 'Team portfolio of three Information Systems students.';
 $bodyClass       = 'index-page';
+$activeNav       = 'hero';
 ?>
 
 <?= $this->include('includes/header') ?>
 
-<!-- Wrap the sidebar in the header tag -->
 <header id="header" class="header dark-background d-flex flex-column">
     <?= $this->include('includes/sidebar') ?>
 </header>
 
 <main class="main">
 
-    <!-- ==================== HERO (No Background Image) ==================== -->
+    <!-- ==================== HERO ==================== -->
     <section id="hero" class="hero section dark-background">
         <div class="container" data-aos="fade-up" data-aos-delay="100">
             <h2>Our Team</h2>
@@ -23,7 +25,7 @@ $bodyClass       = 'index-page';
         </div>
     </section>
 
-    <!-- ==================== SHOWCASE (The ONLY 3 Pictures) ==================== -->
+    <!-- ==================== SHOWCASE (3 PICTURES) ==================== -->
     <section id="showcase" class="section light-background">
         <div class="container section-title" data-aos="fade-up">
             <h2>Meet the Team</h2>
@@ -70,6 +72,47 @@ $bodyClass       = 'index-page';
         </div>
     </section>
 
+    <!-- ==================== TEAM STATS ==================== -->
+    <section id="stats" class="stats section dark-background" style="background-color: #040b14; padding: 40px 0;">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4 text-center">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item">
+                        <i class="bi bi-people" style="color: #149ddd; font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                        <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter" style="color: #fff; font-size: 36px; font-weight: bold;"></span>
+                        <p style="color: #a8a9b4;"><strong>Team Members</strong></p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item">
+                        <i class="bi bi-kanban" style="color: #149ddd; font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                        <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter" style="color: #fff; font-size: 36px; font-weight: bold;"></span>
+                        <p style="color: #a8a9b4;"><strong>Major Projects</strong></p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item">
+                        <i class="bi bi-award" style="color: #149ddd; font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                        <span data-purecounter-start="0" data-purecounter-end="1" data-purecounter-duration="1" class="purecounter" style="color: #fff; font-size: 36px; font-weight: bold;"></span>
+                        <p style="color: #a8a9b4;"><strong>Certification</strong></p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item">
+                        <i class="bi bi-heart" style="color: #149ddd; font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                        <span data-purecounter-start="0" data-purecounter-end="100" data-purecounter-duration="1" class="purecounter" style="color: #fff; font-size: 36px; font-weight: bold;"></span><span style="color: #fff; font-size: 36px; font-weight: bold;">%</span>
+                        <p style="color: #a8a9b4;"><strong>Dedication</strong></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== TEAM OVERVIEW (Text Only) ==================== -->
     <section id="team" class="about section">
         <div class="container section-title" data-aos="fade-up">
@@ -107,8 +150,55 @@ $bodyClass       = 'index-page';
         </div>
     </section>
 
+    <!-- ==================== OUR PROCESS ==================== -->
+    <section id="process" class="section light-background">
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Our Development Process</h2>
+            <p>How we collaborate to turn ideas into functional systems.</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4 justify-content-center text-center">
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 h-100" style="background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <h1 class="text-primary mb-3">1</h1>
+                        <h4 class="mb-2">Documentation</h4>
+                        <p class="small text-muted">Katrina leads the planning, requirement gathering, and writing of project workflows.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 h-100" style="background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <h1 class="text-primary mb-3">2</h1>
+                        <!-- FIXED THE AMPERSAND HERE -->
+                        <h4 class="mb-2">Analysis &amp; Design</h4>
+                        <p class="small text-muted">Janon designs the system architecture, DFDs, ERDs, and process models.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 h-100" style="background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <h1 class="text-primary mb-3">3</h1>
+                        <h4 class="mb-2">Development</h4>
+                        <p class="small text-muted">Mark builds the software, writing clean code in C#, Java, or Web technologies.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 h-100" style="background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <h1 class="text-primary mb-3">4</h1>
+                        <h4 class="mb-2">Testing</h4>
+                        <p class="small text-muted">We test the system together to ensure it is bug-free, secure, and user-friendly.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== KATRINA ==================== -->
-    <section id="katrina" class="resume section light-background">
+    <section id="katrina" class="resume section">
         <div class="container section-title" data-aos="fade-up">
             <h2>Katrina Joyce Ignacio</h2>
             <p><strong>Technical Writer</strong> — An innovative Information Systems student experienced in organizing, documenting, and communicating project plans, workflows, and results in System Analysis and Design.</p>
@@ -126,21 +216,26 @@ $bodyClass       = 'index-page';
                         </ul>
                     </div>
 
-                    <h3 class="resume-title">Skills</h3>
+                    <h3 class="resume-title">Technical Skills & Technologies</h3>
                     <div class="resume-item">
-                        <ul>
-                            <li>Technical Writing</li>
-                            <li>Project Management</li>
-                            <li>Creativity</li>
-                            <li>Basic Troubleshooting</li>
-                        </ul>
+                        <h4>Documentation & Writing</h4>
+                        <p class="mb-3">Technical Writing, System Documentation, User Manuals, Project Proposals</p>
+
+                        <h4>Project Management</h4>
+                        <p class="mb-3">Agile Methodologies, Workflow Planning, Team Leadership, Task Delegation</p>
+
+                        <h4>Analysis & Modeling</h4>
+                        <p class="mb-3">Requirements Gathering, Process Modeling (Use Cases, DFDs)</p>
+
+                        <h4>Tools & Software</h4>
+                        <p>Microsoft Office Suite, Google Workspace, Basic Troubleshooting</p>
                     </div>
 
                     <h3 class="resume-title">Languages</h3>
                     <div class="resume-item">
                         <ul>
-                            <li>English</li>
-                            <li>Filipino</li>
+                            <li>English (Fluent)</li>
+                            <li>Filipino (Native)</li>
                         </ul>
                     </div>
                 </div>
@@ -190,7 +285,7 @@ $bodyClass       = 'index-page';
     </section>
 
     <!-- ==================== JANON ==================== -->
-    <section id="janon" class="resume section">
+    <section id="janon" class="resume section light-background">
         <div class="container section-title" data-aos="fade-up">
             <h2>Janon Timothy A. Dizon</h2>
             <p><strong>System Analyst</strong> — Specializing in computer programming with skills in C, C#, Java, and JavaScript, as well as web design and system development.</p>
@@ -208,19 +303,22 @@ $bodyClass       = 'index-page';
                         </ul>
                     </div>
 
-                    <h3 class="resume-title">Skills</h3>
+                    <h3 class="resume-title">Technical Skills & Technologies</h3>
                     <div class="resume-item">
-                        <ul>
-                            <li>Web Development</li>
-                            <li>Programming Fundamentals</li>
-                            <li>Analytical Thinking</li>
-                            <li>Adaptability</li>
-                            <li>Process Modeling</li>
-                            <li>Communication Skills</li>
-                            <li>Team Collaboration</li>
-                            <li>Prototyping / Wireframing</li>
-                            <li>Time Management</li>
-                        </ul>
+                        <h4>Programming Languages</h4>
+                        <p class="mb-3">C, C#, Java, JavaScript</p>
+
+                        <h4>Frontend Development</h4>
+                        <p class="mb-3">HTML, CSS, JavaScript</p>
+
+                        <h4>System Analysis & Design</h4>
+                        <p class="mb-3">Data Flow Diagrams (DFD), Entity Relationship Diagrams (ERD), Use Cases, Process Modeling</p>
+
+                        <h4>Development Tools</h4>
+                        <p class="mb-3">Visual Studio, VS Code, Prototyping/Wireframing Tools</p>
+
+                        <h4>Soft Skills</h4>
+                        <p>Analytical Thinking, Adaptability, Communication Skills, Team Collaboration, Time Management</p>
                     </div>
 
                     <h3 class="resume-title">Languages</h3>
@@ -276,7 +374,7 @@ $bodyClass       = 'index-page';
     </section>
 
     <!-- ==================== MARK ==================== -->
-    <section id="mark" class="resume section light-background">
+    <section id="mark" class="resume section">
         <div class="container section-title" data-aos="fade-up">
             <h2>Mark Benedict Selda</h2>
             <p><strong>Programmer</strong> — Motivated Information Technology student with experience in software development, web development, database projects, and mobile application development.</p>
@@ -294,26 +392,25 @@ $bodyClass       = 'index-page';
                         </ul>
                     </div>
 
-                    <h3 class="resume-title">Programming Languages</h3>
+                    <h3 class="resume-title">Technical Skills & Technologies</h3>
                     <div class="resume-item">
-                        <ul>
-                            <li>Java</li>
-                            <li>C#</li>
-                            <li>C</li>
-                            <li>Visual Basic</li>
-                            <li>JavaScript</li>
-                        </ul>
-                    </div>
+                        <h4>Programming Languages</h4>
+                        <p class="mb-3">Java, C#, C, Visual Basic, JavaScript</p>
 
-                    <h3 class="resume-title">Development Tools</h3>
-                    <div class="resume-item">
-                        <ul>
-                            <li>Notepad++</li>
-                            <li>Visual Studio</li>
-                            <li>Eclipse</li>
-                            <li>VS Code</li>
-                            <li>Unity</li>
-                        </ul>
+                        <h4>Frontend Development</h4>
+                        <p class="mb-3">HTML, CSS, JavaScript</p>
+
+                        <h4>Backend Development</h4>
+                        <p class="mb-3">Java (OOP), C# (.NET)</p>
+
+                        <h4>Database Management</h4>
+                        <p class="mb-3">SQL, CRUD Operations, Database Connectivity</p>
+                        
+                        <h4>Development Tools</h4>
+                        <p class="mb-3">Notepad++, Visual Studio, Eclipse, VS Code, Unity</p>
+
+                        <h4>Software & Frameworks</h4>
+                        <p>Unity (Mobile Game Development), .NET Framework</p>
                     </div>
 
                     <h3 class="resume-title">Soft Skills</h3>
@@ -386,8 +483,108 @@ $bodyClass       = 'index-page';
         </div>
     </section>
 
+    <!-- ==================== TEAM PROJECTS ==================== -->
+    <section id="projects" class="portfolio section light-background">
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Team Projects</h2>
+            <p>A showcase of the academic systems and applications we have built together as a team.</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4 justify-content-center">
+
+                <!-- Project 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="team-photo-card h-100">
+                        <div class="team-photo-wrap mb-3" style="aspect-ratio: 16/9;">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" alt="Campus Enrollment System" class="img-fluid">
+                        </div>
+                        <h4 class="mb-2">Campus Enrollment System</h4>
+                        <p class="text-muted small mb-3">
+                            <strong>Roles:</strong> Project Manager (Katrina), System Analyst (Janon), Lead Developer (Mark)
+                        </p>
+                        <p class="small">
+                            A web-based system designed to streamline the enrollment process for Senior High School students, featuring real-time status updates and automated document verification.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="team-photo-card h-100">
+                        <div class="team-photo-wrap mb-3" style="aspect-ratio: 16/9;">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000&auto=format&fit=crop" alt="Math Mobile Game" class="img-fluid">
+                        </div>
+                        <h4 class="mb-2">MathQuest Mobile Game</h4>
+                        <p class="text-muted small mb-3">
+                            <strong>Roles:</strong> Technical Writer (Katrina), System Designer (Janon), Game Developer (Mark)
+                        </p>
+                        <p class="small">
+                            An interactive 2D mobile game developed for the Mathematics Department to help students practice problem-solving skills through gamification and rewarding level systems.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Faculty CRUD) -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="team-photo-card h-100">
+                        <div class="team-photo-wrap mb-3" style="aspect-ratio: 16/9;">
+                            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1000&auto=format&fit=crop" alt="Faculty Management System" class="img-fluid">
+                        </div>
+                        <h4 class="mb-2">Faculty Management System</h4>
+                        <p class="text-muted small mb-3">
+                            <strong>Roles:</strong> Documentation Lead (Katrina), Database Architect (Janon), C# Programmer (Mark)
+                        </p>
+                        <p class="small">
+                            A C# desktop application integrated with a SQL database. The system features full CRUD (Create, Read, Update, Delete) functionality, allowing administrators to seamlessly add new faculty members, view staff directories, update records, and remove entries.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CERTIFICATIONS ==================== -->
+    <section id="certifications" class="section">
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Certifications & Achievements</h2>
+            <p>Professional development and skills validation completed by our team.</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4 justify-content-center">
+                
+                <!-- CSS Certificate -->
+                <div class="col-lg-6 col-md-8">
+                    <div class="team-photo-card text-center h-100">
+                        <div class="p-4">
+                            <i class="bi bi-award" style="font-size: 50px; color: #149ddd;"></i>
+                            <h4 class="mt-3">CSS Certificate</h4>
+                            <p class="text-muted">Issued to: Katrina Joyce Ignacio, Janon Timothy Dizon, & Mark Benedict Selda</p>
+                            <p class="small">Successfully completed the CSS (Customer Service Skills) Training and Assessment, validating our ability to deliver exceptional client communication and support.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GITHUB CTA ==================== -->
+    <section id="github-cta" class="section text-center" style="background-color: #040b14; color: #fff;">
+        <div class="container" data-aos="zoom-in">
+            <i class="bi bi-github" style="font-size: 50px; color: #149ddd;"></i>
+            <h2 class="text-white mt-3 mb-4">Want to see the source code?</h2>
+            <p class="mb-4" style="color: #a8a9b4;">This portfolio is built using CodeIgniter 4 and Bootstrap. We manage our code using Git.</p>
+            <a href="https://github.com/Benedict12355/portfolio-jkb" target="_blank" class="btn btn-primary btn-lg px-5 py-3">
+                Visit Our GitHub Repository
+            </a>
+        </div>
+    </section>
+
     <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="contact section light-background">
         <div class="container section-title" data-aos="fade-up">
             <h2>Contact Us</h2>
             <p>Reach out to any team member for collaboration or opportunities.</p>

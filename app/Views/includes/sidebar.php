@@ -16,6 +16,11 @@
     <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
     <li><a href="#showcase"><i class="bi bi-images navicon"></i> Meet the Team</a></li>
     <li><a href="#team"><i class="bi bi-people navicon"></i> The Team</a></li>
+    
+    <li><a href="#projects"><i class="bi bi-kanban navicon"></i> Team Projects</a></li>
+        <li><a href="#process"><i class="bi bi-gear navicon"></i> Our Process</a></li>
+    <li><a href="#certifications"><i class="bi bi-award navicon"></i> Certifications</a></li>
+
     <li class="dropdown">
       <a href="#"><i class="bi bi-person navicon"></i> <span>Members</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
       <ul>
