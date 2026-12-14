@@ -1,32 +1,34 @@
+<?php
+$pageTitle = $pageTitle ?? 'Projects - Team Portfolio';
+$bodyClass = 'projects-page';
+?>
+
 <?= $this->include('includes/header') ?>
 
-<header id="header" class="header dark-background d-flex flex-column">
-    <?= $this->include('includes/sidebar') ?>
-</header>
-
-<main class="main">
-    <section class="section light-background">
-        <div class="container section-title" data-aos="fade-up">
-            <h2>Our Projects</h2>
+<main id="main">
+    <div class="wrap">
+        <header class="page-head">
+            <h1 id="projects-title">Our Projects</h1>
             <p>Loaded from a sample array.</p>
-        </div>
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-            <div class="row gy-4 justify-content-center">
-                <?php foreach($projects as $p): ?>
-                <div class="col-lg-4 col-md-6">
-                    <div class="team-photo-card h-100">
-                        <div class="team-photo-wrap mb-3" style="aspect-ratio: 16/9;">
-                            <img src="<?= $p['image'] ?>" alt="<?= $p['title'] ?>" class="img-fluid">
-                        </div>
-                        <h4><?= $p['title'] ?></h4>
-                        <p class="text-muted small mb-3"><strong>Roles:</strong> <?= $p['roles'] ?></p>
-                        <p class="small"><?= $p['desc'] ?></p>
+        </header>
+
+        <ul class="projects" aria-labelledby="projects-title">
+            <?php foreach ($projects as $p): ?>
+                <li class="project glass">
+                    <img src="<?= esc($p['image'], 'attr') ?>" alt="" width="800" height="500" loading="lazy">
+                    <div class="project-text">
+                        <h3><?= esc($p['title']) ?></h3>
+                        <p><?= esc($p['desc']) ?></p>
+                        <dl class="roles">
+                            <?php foreach ($p['roles'] as $role => $who): ?>
+                                <div><dt><?= esc($role) ?></dt><dd><?= esc($who) ?></dd></div>
+                            <?php endforeach; ?>
+                        </dl>
                     </div>
-                </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
 </main>
 
 <?= $this->include('includes/footer') ?>

@@ -7,40 +7,62 @@ $bodyClass = 'school-page';
 <?= $this->include('includes/header') ?>
 
 <main id="main">
-    <section class="section" aria-labelledby="school-title">
-        <div class="wrap split">
-            <div class="split-head">
-                <h2 id="school-title">Our School</h2>
-                <p>City College of Calapan — Vision, Mission, Philosophy, and Core Values.</p>
-            </div>
+    <div class="wrap">
+        <header class="page-head">
+            <h1 id="school-title">Our School</h1>
+            <p>City College of Calapan — Vision, Mission, Philosophy, and Core Values.</p>
+        </header>
 
-            <div class="profile-main">
-                <div class="block">
-                    <h3>Vision</h3>
-                    <p class="prose">Center of quality and equitable education in the 21st century for environmentally responsible, culture advocate, morally upright, and empowered citizen.</p>
-                </div>
-
-                <div class="block">
-                    <h3>Mission</h3>
-                    <ul class="plain">
-                        <li>To provide opportunities and learning environment that nurtures critical thinking and innovation, interdisciplinary studies and global perspective into industry-alligned curricula.</li>
-                        <li>To conduct and disseminate research on diverse issues for the progress of Calapan City and in response to the UN Sustainable Development Goals.</li>
-                        <li>To deliver responsive and sustainable extension services to address the diverse needs of communities through collaboration with partners and stakeholders.</li>
-                    </ul>
-                </div>
-
-                <div class="block">
-                    <h3>Philosophy</h3>
-                    <p class="prose">A diverse and empowered community of transformed self-determined life-long learning.</p>
-                </div>
-
-                <div class="block">
-                    <h3>Core Values</h3>
-                    <p class="prose">Catalyst of Community Change through Discipline, Leadership, and Character.</p>
+        <section class="profile-main" aria-labelledby="school-title" style="max-width: 46rem;">
+            <div class="group">
+                <h3>Vision</h3>
+                <div class="list glass">
+                    <div class="row row-icon">
+                        <span class="tile tile-blue"><?= icon('eye') ?></span>
+                        <div><p class="prose">Center of quality and equitable education in the 21st century for environmentally responsible, culture advocate, morally upright, and empowered citizen.</p></div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+
+            <div class="group">
+                <h3>Mission</h3>
+                <div class="list glass">
+                    <div class="row row-icon">
+                        <span class="tile tile-green"><?= icon('flag') ?></span>
+                        <div><p>To provide opportunities and learning environment that nurtures critical thinking and innovation, interdisciplinary studies and global perspective into industry-alligned curricula.</p></div>
+                    </div>
+                    <div class="row row-icon">
+                        <span class="tile tile-green"><?= icon('flag') ?></span>
+                        <div><p>To conduct and disseminate research on diverse issues for the progress of Calapan City and in response to the UN Sustainable Development Goals.</p></div>
+                    </div>
+                    <div class="row row-icon">
+                        <span class="tile tile-green"><?= icon('flag') ?></span>
+                        <div><p>To deliver responsive and sustainable extension services to address the diverse needs of communities through collaboration with partners and stakeholders.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group">
+                <h3>Philosophy</h3>
+                <div class="list glass">
+                    <div class="row row-icon">
+                        <span class="tile tile-purple"><?= icon('book') ?></span>
+                        <div><p class="prose">A diverse and empowered community of transformed self-determined life-long learning.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group">
+                <h3>Core Values</h3>
+                <div class="list glass">
+                    <div class="row row-icon">
+                        <span class="tile tile-pink"><?= icon('heart') ?></span>
+                        <div><p class="prose">Catalyst of Community Change through Discipline, Leadership, and Character.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 </main>
 
 <?= $this->include('includes/footer') ?>
