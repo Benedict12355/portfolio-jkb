@@ -124,3 +124,11 @@ _modules/*
 
 /results/
 /phpunit.xml
+
+
+.env
+/vendor/
+/writable/cache/*
+/writable/logs/*
+/writable/session/*
+/.DS_Store
