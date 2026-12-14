@@ -1,3 +1,38 @@
+# Update log: glossy iOS redesign
+
+**Date:** 2026-12-14
+**Goal:** Restyle every page with a glossy, iOS-style design.
+
+## Files
+| File | Change |
+|---|---|
+| `public/assets/css/site.css` | Rewritten. Uses frosted glass panels, iOS system colors (blue `#007AFF`), grouped lists, large titles and capsule buttons. Follows the device's dark mode and the "reduce transparency" setting. |
+| `app/Helpers/icon_helper.php` | **New.** Small inline SVG icons (phone, mail, tabs, school tiles). Load it with `helper('icon')`, then call `icon('phone')`. |
+| `app/Views/includes/header.php` | Floating glass top bar. The current page's tab is highlighted. On phones the nav becomes a bottom tab bar with icons, like iOS. Font changed to the system font (San Francisco on Apple devices, Inter on others). |
+| `app/Views/includes/footer.php` | Unchanged apart from the new styles. |
+| `app/Views/index.php` | Restyled: glass process diagram, glass team cards, and profiles laid out like iOS Contacts (round photo, Call and Email buttons, grouped lists). All text unchanged. |
+| `app/Views/pages/school.php` | Each section is a grouped list with a Settings-style colored icon. Text unchanged. |
+| `app/Views/pages/developers.php` | Grouped list. The GitHub link is now a button. Text unchanged. |
+| `app/Views/pages/contact.php` | Contact cards with Call and Email buttons, and an iOS-style form. The success and error messages are now green and red banners. Inline `style=""` attributes moved into the CSS. Validation logic not touched. |
+| `app/Views/pages/projects.php` | Moved to the new layout (it still used the old Bootstrap template markup). |
+
+## Fixes made along the way
+- **`/projects` crashed:** the view printed `$p['roles']` as text, but the controller sends an array. It now loops over the roles. The controller is not changed.
+- **Escaping:** form values, flash messages and project data now go through `esc()`.
+
+## Tested
+- In CodeIgniter 4.7.6, every route returns 200: `/`, `/school`, `/developers`, `/contact`, `/projects`.
+- Contact form: bad input shows the 3 validation errors; good input shows the success message.
+- Checked on desktop, on a phone screen (390px) and in dark mode.
+
+## Not changed (needs a team decision)
+- The **Projects** tab links to the home page section `/#projects`, not to the `/projects` page.
+- The certificate still says "CSS (Customer Service Skills)". The TESDA CSS NC II is *Computer Systems Servicing*.
+- `/AdminPage` is still a dead route.
+- Old unused files are still there: `main.css`, `main.js`, `sidebar.php`, `nav.php`.
+
+---
+
 # Update log: frontend redesign
 
 **Date:** 2026-12-11
