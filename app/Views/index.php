@@ -15,7 +15,6 @@ $bodyClass       = 'index-page';
             <h1 id="hero-title">We document, design and build information systems.</h1>
             <p class="lede">Three Information Systems students with complementary skills, working together to deliver complete system solutions.</p>
 
-            <!-- Our development process, drawn as a data flow diagram -->
             <ol class="flow" id="process" aria-label="Our development process">
                 <li class="proc">
                     <div class="proc-id">1.0</div>
@@ -393,41 +392,6 @@ $bodyClass       = 'index-page';
                 <h3>CSS Certificate</h3>
                 <p class="who">Issued to Katrina Joyce Ignacio, Janon Timothy Dizon and Mark Benedict Selda</p>
                 <p>Successfully completed the CSS (Customer Service Skills) Training and Assessment, validating our ability to deliver exceptional client communication and support.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-        <div class="wrap split">
-            <div class="split-head">
-                <h2 id="contact-title">Contact us</h2>
-                <p>Reach out to any team member for collaboration or opportunities.</p>
-            </div>
-            <div>
-                <table class="contacts">
-                    <thead>
-                        <tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Phone</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Katrina Joyce Ignacio <span class="role">Technical Writer</span></th>
-                            <td><a href="mailto:katrinajoyceignacio@gmail.com">katrinajoyceignacio@gmail.com</a></td>
-                            <td class="tel"><a href="tel:+639288697809">0928 869 7809</a></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Janon Timothy Dizon <span class="role">System Analyst</span></th>
-                            <td><a href="mailto:dizonjanon220@gmail.com">dizonjanon220@gmail.com</a></td>
-                            <td class="tel"><a href="tel:+639928863678">+63 992 886 3678</a></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Mark Benedict Selda <span class="role">Programmer</span></th>
-                            <td><a href="mailto:markbenedictselda8@gmail.com">markbenedictselda8@gmail.com</a></td>
-                            <td class="tel"><a href="tel:+639100978630">0910 097 8630</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p class="source">This portfolio is built with CodeIgniter 4 and managed with Git. <a href="https://github.com/Benedict12355/portfolio-jkb" target="_blank" rel="noopener">See the source code on GitHub</a></p>
             </div>
         </div>
     </section>

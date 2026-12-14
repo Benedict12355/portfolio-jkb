@@ -24,10 +24,11 @@
         <a class="brand" href="<?= base_url('/') ?>">Ignacio, Dizon &amp; Selda</a>
         <nav class="topnav" aria-label="Main">
             <ul>
-                <li><a href="#team">Team</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certifications">Certification</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="<?= base_url('/') ?>#team">Team</a></li>
+                <li><a href="<?= base_url('/') ?>#projects">Projects</a></li>
+                <li><a href="<?= base_url('school') ?>">Our School</a></li>
+                <li><a href="<?= base_url('developers') ?>">Developers</a></li>
+                <li><a href="<?= base_url('contact') ?>">Contact</a></li>
             </ul>
         </nav>
     </div>
